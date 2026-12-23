@@ -401,7 +401,7 @@ html[dir="rtl"] .item-details{box-shadow:12px 0 40px rgba(23,32,43,.28)}
     <div class="hero-meta">
       <span class="hmeta meta-period">תקופת הסקירה: <b>18–23 בדצמבר 2026</b></span>
       <span class="hmeta meta-updated">עודכן: <b><time datetime="2026-12-23T15:05:00+02:00">23 בדצמבר 2026 · 15:05</time></b></span>
-      <span class="hmeta meta-count"><b>49</b> פריטים · <b>6</b> אזורים</span>
+      <span class="hmeta meta-count"><b>54</b> פריטים · <b>6</b> אזורים</span>
       <span class="hmeta meta-clock"><span id="clockLabel">שעון ישראל</span> <span class="clock" id="clock">--:--:--</span></span>
     </div>
     <div class="tb-actions">
@@ -1983,9 +1983,9 @@ var DATA = {
     kpis.forEach(function(el,i){ if(kt[i]) el.textContent=kt[i]; });
     var meta=document.querySelectorAll('.hero-meta .hmeta');
     if(meta[0]) meta[0].innerHTML='Review period: <b>18–23 December 2026</b>';
-    if(meta[1]) meta[1].innerHTML='Updated: <b>23 December 2026 · 13:31</b>';
+    if(meta[1]) meta[1].innerHTML='Updated: <b>23 December 2026 · 15:05</b>';
     var cl=document.getElementById('clockLabel'); if(cl) cl.textContent='Israel time';
-    if(meta[2]) meta[2].innerHTML='<b>49</b> items · <b>6</b> regions';
+    if(meta[2]) meta[2].innerHTML='<b>54</b> items · <b>6</b> regions';
     var si=document.getElementById('searchInput');
     si.placeholder='Search items: country, topic, name…'; si.setAttribute('aria-label','Search review items');
     var ai=document.getElementById('askInput');
