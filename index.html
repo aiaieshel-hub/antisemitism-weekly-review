@@ -359,6 +359,42 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:v
   .item .body.clamped{-webkit-line-clamp:unset;display:block}
   .layout,.items-grid{grid-template-columns:1fr;grid-template-areas:"main" "side"}.side{position:static;max-height:none;overflow:visible}
 }
+
+/* ===== UX Movement principles (23.12.2026) =====
+   Visual data over dense text; KPI answers a question; details in a
+   slideover (bottom sheet on mobile); 60/30/10 color; max 3 item actions. */
+:root{--bg:#eef1f6}
+.ux-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.ux-kpi{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 16px;min-width:0}
+.ux-kpi .q{display:block;font-size:12px;font-weight:900;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
+.ux-kpi .v{display:block;font-size:30px;font-weight:900;line-height:1.1;color:var(--blue-deep);font-variant-numeric:tabular-nums}
+.ux-kpi .s{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-top:2px}
+.ux-kpi.attention .v{color:var(--red)}
+.ux-bars{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.ux-bar{display:grid;grid-template-columns:86px 1fr 28px;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.ux-bar .track{height:9px;border-radius:99px;background:var(--blue-soft);overflow:hidden}
+.ux-bar .fill{display:block;height:100%;border-radius:99px;background:var(--blue)}
+.ux-bar.hot .fill{background:var(--orange)}
+.ux-bar .n{text-align:end;font-variant-numeric:tabular-nums;color:var(--ink)}
+@media(max-width:900px){.ux-kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.ux-kpis{grid-template-columns:1fr 1fr;gap:8px}.ux-kpi{padding:10px 12px}.ux-kpi .v{font-size:24px}.ux-bar{grid-template-columns:70px 1fr 24px}}
+.item{border-radius:var(--radius)}
+.item h3{line-height:1.3}
+.item .why{background:var(--blue-soft);border-radius:10px;padding:9px 12px}
+.details-btn,.share-btn{min-height:38px}
+.region-head .region-bar{flex:0 0 110px;height:8px;border-radius:99px;background:var(--blue-soft);overflow:hidden}
+.region-head .region-bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+@media(max-width:640px){.region-head .region-bar{flex-basis:56px}}
+/* Slideover: classification & details without pushing the list */
+.item-details{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(430px,94vw);z-index:120;background:var(--paper);color:var(--ink);box-shadow:-12px 0 40px rgba(10,18,50,.28);overflow-y:auto;padding:20px 22px 90px;transform:translateX(0)}
+html[dir="rtl"] .item-details{box-shadow:12px 0 40px rgba(10,18,50,.28)}
+.item-details[hidden]{display:none}
+.item-details .slide-close{position:sticky;top:0;float:inline-end;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;min-width:40px;min-height:40px;font-weight:900}
+.slide-backdrop{position:fixed;inset:0;background:rgba(8,14,36,.45);z-index:110}
+.slide-backdrop[hidden]{display:none}
+@media(max-width:640px){
+  .item-details{top:auto;left:0;right:0;bottom:0;width:auto;max-height:82vh;border-radius:18px 18px 0 0;padding-bottom:110px}
+}
 </style>
 </head>
 <body>
@@ -392,6 +428,7 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:v
     <p class="lede" id="lede">רשת טרור נאו־נאצית הוכרזה בארה״ב, הקונגרס אישר הצעת חוק לאבטחת בתי תפילה (ממתינה לחתימת הנשיא), ועדת החקירה באוסטרליה פרסמה <strong>74 המלצות</strong> שיהדות בריטניה מבקשת לאמץ כמודל, סקר חדש חושף פער דורי בזהות יהודי ארה״ב, בצרפת נפתחה חקירה הנוגעת ישירות לסוכנות היהודית, ובזולינגן שבגרמניה הותקף גבר יהודי חובש כיפה בתחנת הרכבת. במקסיקו נפתח קמפיין חרם נגד הופעת הדיג׳יי הישראלי דודי שרון בגוודלחרה. בעדכון 22 בדצמבר: ניסיון הצתה של חנות מוצרים ישראליים ליד שטוטגרט, גזר דין טרור בדנמרק, שני נערים במעצר בצרפת על קשר טרור, דוחות בטקסס ובסקסוניה, קמפיין Anti-Hate בניו יורק, וסקר JPPI על קרבת יהודים ליברלים בארה״ב לישראל.</p>
   </div>
 </section>
+<section class="ux-kpis" id="uxKpis" aria-label="מדדי סקירה"></section>
 
 <p class="disclaimer" id="disclaimer"><b>סקירה פנימית בהכנה · אינה פרסום רשמי של הסוכנות היהודית.</b> <b>הבהרה:</b> סקירה זו מבוססת על מקורות גלויים בלבד. זה לא איסוף רשמי ולא תחליף לגורמי המקצוע, ויכולות להיות טעויות. כל פריט מגיע עם מקור, ומוצלב בין מקורות ככל האפשר — יש לאמת מול המקור לפני שמסתמכים עליו. ״הוצלב״ מציין כרגע יותר מקישור אחד, ולא בהכרח מקורות עצמאיים.</p>
 
@@ -1929,7 +1966,9 @@ var DATA = {
     sec.setAttribute('data-region', region.code);
     var head = document.createElement('div');
     head.className = 'region-head';
-    head.innerHTML = '<h2></h2><span class="count"></span><span class="rule"></span>';
+    head.innerHTML = '<h2></h2><span class="count"></span><span class="region-bar" aria-hidden="true"><i></i></span><span class="rule"></span>';
+    var maxRegion = Math.max.apply(null, DATA.regions.map(function(r){return r.items.length;}));
+    head.querySelector('.region-bar i').style.width = Math.round(region.items.length / maxRegion * 100) + '%';
     head.querySelector('h2').textContent = region.name;
     head.querySelector('.count').textContent = region.items.length + (LANG==='en' ? ' items' : ' פריטים');
     sec.appendChild(head);
@@ -2020,7 +2059,7 @@ var DATA = {
       var shareBtn = document.createElement('button');
       shareBtn.type = 'button';
       shareBtn.className = 'share-btn';
-      shareBtn.setAttribute('aria-haspopup', 'dialog');
+      shareBtn.setAttribute('aria-haspopup', 'dialog'); shareBtn.title = LANG==='en' ? 'Share this item' : 'שיתוף הפריט';
       shareBtn.setAttribute('aria-expanded', 'false');
       var shareLabel = LANG==='en' ? 'Share' : 'שיתוף';
       shareBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>';
@@ -2227,17 +2266,39 @@ var DATA = {
       detailsBtn.type = 'button';
       detailsBtn.className = 'details-btn';
       detailsBtn.setAttribute('aria-expanded','false');
-      detailsBtn.setAttribute('aria-controls', detailsPanel.id);
+      detailsBtn.setAttribute('aria-controls', detailsPanel.id); detailsBtn.title = LANG==='en' ? 'Open classification in a side panel' : 'פתיחת הסיווג בפאנל צדדי';
       var detailsLabel = document.createElement('span');
       detailsLabel.textContent = LANG==='en' ? 'Classification & details' : 'סיווג ופרטים';
       var detailsChev = document.createElement('span');
       detailsChev.className = 'chev'; detailsChev.setAttribute('aria-hidden','true'); detailsChev.textContent = '▾';
       detailsBtn.appendChild(detailsLabel);
       detailsBtn.appendChild(detailsChev);
+      var slideClose = document.createElement('button');
+      slideClose.type = 'button'; slideClose.className = 'slide-close'; slideClose.textContent = '✕';
+      slideClose.setAttribute('aria-label', LANG==='en' ? 'Close details' : 'סגירת הפרטים');
+      detailsPanel.insertBefore(slideClose, detailsPanel.firstChild);
+      function closeDetails(){
+        detailsPanel.hidden = true;
+        detailsBtn.setAttribute('aria-expanded','false');
+        var bd = document.getElementById('slideBackdrop'); if(bd) bd.hidden = true;
+      }
+      slideClose.addEventListener('click', closeDetails);
       detailsBtn.addEventListener('click', function(){
         var open = detailsPanel.hidden;
+        document.querySelectorAll('.item-details:not([hidden])').forEach(function(p){ p.hidden = true; });
         detailsPanel.hidden = !open;
         detailsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        var bd = document.getElementById('slideBackdrop');
+        if(!bd){
+          bd = document.createElement('div'); bd.id = 'slideBackdrop'; bd.className = 'slide-backdrop';
+          bd.addEventListener('click', function(){
+            document.querySelectorAll('.item-details:not([hidden])').forEach(function(p){ p.hidden = true; });
+            bd.hidden = true;
+          });
+          document.body.appendChild(bd);
+        }
+        bd.hidden = !open;
+        if(open) slideClose.focus();
       });
       src.appendChild(detailsBtn);
       src.appendChild(shareWrap);
@@ -2255,6 +2316,46 @@ var DATA = {
     sec.appendChild(grid);
     root.appendChild(sec);
   });
+
+  /* UX Movement: KPI cards that answer a question, visual bars over text */
+  (function(){
+    var box = document.getElementById('uxKpis'); if(!box) return;
+    var total = 0, single = 0, flagged = 0, newest = '';
+    DATA.regions.forEach(function(r){ r.items.forEach(function(it){
+      total++; if(it.single) single++; if(isFlagged(it)) flagged++;
+      if(it.datetime > newest) newest = it.datetime;
+    });});
+    var sorted = DATA.regions.slice().sort(function(a,b){return b.items.length-a.items.length;});
+    var hot = sorted[0];
+    var en = LANG==='en';
+    function card(cls,q,v,sub){
+      var d=document.createElement('div'); d.className='ux-kpi'+(cls?' '+cls:'');
+      var qe=document.createElement('span'); qe.className='q'; qe.textContent=q;
+      var ve=document.createElement('span'); ve.className='v'; ve.textContent=v;
+      var se=document.createElement('span'); se.className='s'; se.textContent=sub;
+      d.appendChild(qe); d.appendChild(ve); d.appendChild(se); return d;
+    }
+    box.appendChild(card('', en?'How much is new?':'כמה חדש בסקירה?', String(total),
+      en?('items across '+DATA.regions.length+' regions'):(DATA.regions.length+' אזורים · עדכון אחרון '+newest.split('-').reverse().join('.'))));
+    var hotCard = card('', en?'Where is it hottest?':'איפה הכי חם?', hot.name,
+      hot.items.length + (en?' items':' פריטים'));
+    var bars=document.createElement('div'); bars.className='ux-bars';
+    sorted.forEach(function(r){
+      var row=document.createElement('div'); row.className='ux-bar'+(r===hot?' hot':'');
+      var nm=document.createElement('span'); nm.textContent=r.name;
+      var tr=document.createElement('span'); tr.className='track';
+      var fl=document.createElement('span'); fl.className='fill';
+      fl.style.width=Math.round(r.items.length/hot.items.length*100)+'%';
+      tr.appendChild(fl);
+      var n=document.createElement('span'); n.className='n'; n.textContent=r.items.length;
+      row.appendChild(nm); row.appendChild(tr); row.appendChild(n); bars.appendChild(row);
+    });
+    hotCard.appendChild(bars); box.appendChild(hotCard);
+    box.appendChild(card('attention', en?'What needs attention?':'מה דורש תשומת לב?', String(flagged),
+      en?'items directly touching the Jewish Agency':'פריטים הנוגעים ישירות לסוכנות היהודית'));
+    box.appendChild(card('', en?'How solid is the sourcing?':'כמה מוצלב המידע?', (total-single)+'/'+total,
+      en?'items cross-checked across sources':'פריטים מוצלבים בין מקורות · '+single+' ממקור יחיד'));
+  })();
 
   var watchList = document.getElementById('watchList');
   DATA.watch.forEach(function(w){
@@ -2280,6 +2381,8 @@ var DATA = {
   });
   document.addEventListener('keydown', function(e){
     if(e.key !== 'Escape') return;
+    document.querySelectorAll('.item-details:not([hidden])').forEach(function(p){ p.hidden = true; });
+    var sbd = document.getElementById('slideBackdrop'); if(sbd) sbd.hidden = true;
     document.querySelectorAll('.share-menu.open').forEach(function(m){ m.classList.remove('open'); });
     document.body.classList.remove('share-open');
   });
