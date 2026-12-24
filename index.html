@@ -420,6 +420,14 @@ html[dir="rtl"] .item-details{box-shadow:12px 0 40px rgba(23,32,43,.28)}
     <p class="lede" id="lede">רשת טרור נאו־נאצית הוכרזה בארה״ב, הקונגרס אישר הצעת חוק לאבטחת בתי תפילה (ממתינה לחתימת הנשיא), ועדת החקירה באוסטרליה פרסמה <strong>74 המלצות</strong> שיהדות בריטניה מבקשת לאמץ כמודל, סקר חדש חושף פער דורי בזהות יהודי ארה״ב, בצרפת נפתחה חקירה הנוגעת ישירות לסוכנות היהודית, ובזולינגן שבגרמניה הותקף גבר יהודי חובש כיפה בתחנת הרכבת. במקסיקו נפתח קמפיין חרם נגד הופעת הדיג׳יי הישראלי דודי שרון בגוודלחרה. בעדכון 22 בדצמבר: ניסיון הצתה של חנות מוצרים ישראליים ליד שטוטגרט, גזר דין טרור בדנמרק, שני נערים במעצר בצרפת על קשר טרור, דוחות בטקסס ובסקסוניה, קמפיין Anti-Hate בניו יורק, וסקר JPPI על קרבת יהודים ליברלים בארה״ב לישראל.</p>
   </div>
 </section>
+<section class="whats-new" id="whatsNew" aria-label="מה חדש בעדכון האחרון">
+  <h2 id="whatsNewTitle">מה חדש בעדכון האחרון · 24 בדצמבר 12:51 · 3 פריטים</h2>
+  <ul>
+    <li><a href="#item-eu-28"><span class="wn-date">חדש · ברלין</span><span class="wn-text">קבוצה ניאו־נאצית מאיימת על נערים ומרססת קריאות לרצח יהודים</span></a></li>
+    <li><a href="#item-eu-29"><span class="wn-date">חדש · ספרד</span><span class="wn-text">RTVE הצביע 10–5 להמשיך חרם אירוויזיון 2027</span></a></li>
+    <li><a href="#item-us-22"><span class="wn-date">חדש · פלורידה</span><span class="wn-text">אירלנד, הולנד ובלגיה לרשימה שחורה בשל הגבלות סחר עם התנחלויות</span></a></li>
+  </ul>
+</section>
 <section class="ux-kpis" id="uxKpis" aria-label="מדדי סקירה"></section>
 
 <p class="disclaimer" id="disclaimer"><b>סקירה פנימית בהכנה · אינה פרסום רשמי של הסוכנות היהודית.</b> <b>הבהרה:</b> סקירה זו מבוססת על מקורות גלויים בלבד. זה לא איסוף רשמי ולא תחליף לגורמי המקצוע, ויכולות להיות טעויות. כל פריט מגיע עם מקור, ומוצלב בין מקורות ככל האפשר — יש לאמת מול המקור לפני שמסתמכים עליו. ״הוצלב״ מציין כרגע יותר מקישור אחד, ולא בהכרח מקורות עצמאיים.</p>
@@ -2285,7 +2293,13 @@ var DATA = {
     if(ft[0]) ft[0].textContent='Antisemitism & Jewish Communities Worldwide — Weekly Review · 18–23 December 2026';
     if(ft[1]) ft[1].textContent='Last updated Thursday, 24 December 2026 at 12:51 (Israel time)';
   }
-  if(LANG==='en') applyEnglish();
+  if(LANG==='en'){ applyEnglish();
+    var wn=document.getElementById('whatsNew'); if(wn){ wn.setAttribute('aria-label',"What's new in the latest update");
+      document.getElementById('whatsNewTitle').textContent="What's new in the latest update · 24 December 12:51 · 3 items";
+      var wnData=[['New · Berlin','Neo-Nazi group threatens teenagers, sprays calls to murder Jews'],['New · Spain','RTVE votes 10–5 to continue Eurovision 2027 boycott'],['New · Florida','Ireland, Netherlands and Belgium blacklisted over settlement-trade restrictions']];
+      wn.querySelectorAll('li').forEach(function(li,i){ li.querySelector('.wn-date').textContent=wnData[i][0]; li.querySelector('.wn-text').textContent=wnData[i][1]; });
+    }
+  }
   var langBtn=document.getElementById('langBtn');
   if(langBtn){
     langBtn.textContent = LANG==='en' ? 'עברית' : 'English';
@@ -2567,6 +2581,7 @@ var DATA = {
       var tagText = (LANG==='en' && item.tagEn) ? item.tagEn : item.tag;
       kicker.textContent = region.name + (tagText ? ' · ' + tagText : '');
       top.appendChild(kicker);
+      if(['item-eu-28','item-eu-29','item-us-22'].indexOf(art.id)>=0){ var nb=document.createElement('span'); nb.className='new-badge'; nb.textContent=LANG==='en'?'New':'חדש'; top.appendChild(nb); }
       if(isFlagged(item)){
         var flag = document.createElement('span');
         flag.className = 'flag';
