@@ -2433,7 +2433,9 @@ var DATA = {
   if(langBtn){
     langBtn.textContent = LANG==='en' ? 'עברית' : 'English';
     langBtn.addEventListener('click', function(){
-      location.search = '?lang=' + (LANG==='en' ? 'he' : 'en');
+      var lp = new URLSearchParams(location.search);
+      lp.set('lang', LANG==='en' ? 'he' : 'en');
+      location.href = location.pathname + '?' + lp.toString() + location.hash;
     });
   }
 
@@ -2554,7 +2556,9 @@ var DATA = {
       V('physical','תקיפה פיזית','Physical attack'),V('vandalism','ונדליזם או השחתה','Vandalism or desecration'),
       V('threat','איום','Threat'),V('verbal','הטרדה מילולית','Verbal harassment'),
       V('online','אנטישמיות ברשת','Online antisemitism'),V('institutional','אפליה מוסדית','Institutional discrimination'),
-      V('protest','הפגנה, עצרת או חרם','Protest, rally or boycott')]},
+      V('protest','הפגנה, עצרת או חרם','Protest, rally or boycott'),
+      V('major','אירוע מז׳ור','Major event'),V('disaster','אסון','Disaster'),
+      V('boycott','חרם','Boycott')]},
     target:{he:'יעד הפגיעה',en:'Target',values:[
       V('community','בית כנסת או מוסד קהילתי','Synagogue or community institution'),V('school','בית ספר','School'),
       V('campus','קמפוס','Campus'),V('business','עסק','Business'),V('person','אדם במרחב הציבורי','Person in public space'),
@@ -2648,7 +2652,7 @@ var DATA = {
     'item-ca-7':{event:['online','institutional'],target:['community'],motive:['anti-zionist'],announce:['report','statement'],response:['condemnation'],policyLevel:['national'],policyStatus:['discussion'],policyDomain:['security','funding'],recurrence:['wave'],exposure:['national'],israelLink:['indirect']},
     'item-global-1':{"event": ["online"], "target": ["person"], "motive": ["unknown"], "announce": ["report"], "response": ["none"], "policyDomain": ["platforms"], "recurrence": ["wave"], "exposure": ["international"], "israelLink": ["indirect"]},
     'item-global-2':{"announce": ["report"], "exposure": ["international"], "israelLink": ["direct"]},
-    'item-global-3':{event:['disaster'],target:['community','person'],motive:['unknown'],response:['investigation'],policyLevel:['national'],policyStatus:['implementation'],policyDomain:['security'],recurrence:['wave'],exposure:['international'],israelLink:['direct']},
+    'item-global-3':{event:['major','disaster'],target:['community','person'],motive:['unknown'],response:['investigation'],policyLevel:['national'],policyStatus:['implementation'],policyDomain:['security'],recurrence:['wave'],exposure:['international'],israelLink:['direct']},
     'item-eu-17':{"event": ["threat"], "target": ["community", "israelis"], "motive": ["islamist", "far-right"], "announce": ["report", "security-directive"], "response": ["added-security"], "youthFrame": ["social"], "youthAge": ["high", "young"], "youthRole": ["participant"], "policyLevel": ["national"], "policyStatus": ["implementation"], "policyDomain": ["security", "enforcement"], "recurrence": ["wave"], "exposure": ["national"], "israelLink": ["direct"]},
     'item-us-16':{"event": ["verbal", "online"], "target": ["community", "person"], "motive": ["anti-zionist"], "announce": ["statement"], "response": ["none"], "policyLevel": ["local"], "policyDomain": ["definition", "enforcement"], "recurrence": ["repeat"], "exposure": ["international"], "israelLink": ["direct"]},
     'item-us-17':{"target": ["community", "person"], "announce": ["legislation"], "response": ["legal"], "policyLevel": ["local", "national"], "policyStatus": ["discussion"], "policyDomain": ["security", "enforcement"], "exposure": ["national"], "israelLink": ["none"]},
@@ -2672,10 +2676,10 @@ var DATA = {
     'item-eu-29':{event:['boycott'],target:['israelis'],motive:['anti-zionist'],announce:['statement'],response:['none'],policyLevel:['national'],policyStatus:['implementation'],policyDomain:['culture'],recurrence:['repeat'],exposure:['international'],israelLink:['direct']},
     'item-eu-30':{event:['threat'],target:['community','person'],motive:['unknown'],response:['security'],policyLevel:['local'],policyStatus:['implementation'],policyDomain:['security'],recurrence:['wave'],exposure:['national'],israelLink:['none']},
     'item-eu-31':{event:['verbal','institutional'],target:['community'],motive:['far-right'],announce:['statement'],response:['condemnation'],policyLevel:['national'],policyStatus:['discussion'],policyDomain:['enforcement','education'],recurrence:['wave'],exposure:['national'],israelLink:['indirect']},
-    'item-eu-32':{event:['disaster'],target:['community','person'],motive:['unknown'],response:['investigation','security'],policyLevel:['national'],policyStatus:['implementation'],policyDomain:['security'],recurrence:['wave'],exposure:['international'],israelLink:['none']},
+    'item-eu-32':{event:['major','disaster'],target:['community','person'],motive:['unknown'],response:['investigation','security'],policyLevel:['national'],policyStatus:['implementation'],policyDomain:['security'],recurrence:['wave'],exposure:['international'],israelLink:['none']},
     'item-latam-2':{event:['verbal','protest'],target:['community','person'],motive:['anti-zionist'],announce:['statement'],response:['legal'],policyLevel:['national'],policyStatus:['discussion'],policyDomain:['enforcement'],recurrence:['repeat'],exposure:['international'],israelLink:['direct']},
     'item-latam-3':{event:['threat'],target:['community','israelis'],motive:['islamist'],response:['legal','investigation'],policyLevel:['national'],policyStatus:['implementation'],policyDomain:['enforcement','security'],recurrence:['repeat'],exposure:['international'],israelLink:['direct']},
-    'item-latam-4':{event:['major-event'],target:['community'],motive:['unknown'],response:['investigation'],policyLevel:['national'],policyStatus:['implementation'],policyDomain:['security'],recurrence:['wave'],exposure:['international'],israelLink:['indirect']}
+    'item-latam-4':{event:['major','disaster'],target:['community'],motive:['unknown'],response:['investigation'],policyLevel:['national'],policyStatus:['implementation'],policyDomain:['security'],recurrence:['wave'],exposure:['international'],israelLink:['indirect']}
   };
   function axisLabel(axisId){ var a=AXES[axisId]; return a ? (LANG==='en' ? a.en : a.he) : axisId; }
   function axisSubLabel(axisId){ var a=AXES[axisId]; if(!a) return axisId; return LANG==='en' ? (a.enSub||a.en) : (a.sub||a.he); }
@@ -3337,6 +3341,107 @@ var DATA = {
     document.querySelectorAll('[data-lens-tag]').forEach(function(el){
       el.classList.toggle('on', !!state.lenses[el.getAttribute('data-lens-tag')] || state.askConcepts.indexOf(el.getAttribute('data-lens-tag')) !== -1);
     });
+    syncUrl();
+  }
+
+  /* Shareable filtered URLs: every filter/search state lives in the query
+     string, so a copied link opens already filtered. Params:
+     region=eu|us|ca|latam|il|global (aliases europe/usa/canada/latin-america/israel),
+     q=<free text>, category=<event type, e.g. major|threat|physical>,
+     any axis id (event,target,motive,announce,response,youthFrame,youthAge,
+     youthRole,youthImpact,policyLevel,policyStatus,policyDomain,recurrence,
+     exposure,israelLink,source)=comma,separated,values,
+     lens=<impact criteria, comma separated>, ask=<topic question>,
+     mode=any|all, direct=1. Combinable with lang=en and wall=1;
+     per-item anchors (#item-eu-32) keep working. */
+  var URL_FILTER_KEYS = ['region','q','search','category','event','target','motive','announce','response',
+    'youthFrame','youthAge','youthRole','youthImpact','policyLevel','policyStatus','policyDomain',
+    'recurrence','exposure','israelLink','source','lens','ask','mode','direct'];
+  function syncUrl(){
+    try{
+      var params = new URLSearchParams(location.search);
+      URL_FILTER_KEYS.forEach(function(k){ params.delete(k); });
+      SEL_AXES.forEach(function(axisId){
+        var sel = selections(axisId);
+        if(sel.length) params.set(axisId, sel.join(','));
+      });
+      var lensSel = Object.keys(state.lenses).filter(function(id){ return state.lenses[id]; });
+      if(lensSel.length) params.set('lens', lensSel.join(','));
+      if(state.query) params.set('q', state.query);
+      var askVal = document.getElementById('askInput').value.trim();
+      if(askVal && (state.askConcepts.length || state.askWords.length)) params.set('ask', askVal);
+      if(lensSel.length || state.askConcepts.length){
+        if(state.mode === 'any') params.set('mode','any');
+        if(state.directOnly) params.set('direct','1');
+      }
+      var qs = params.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    }catch(e){}
+  }
+  function parseUrlFilters(){
+    var params = new URLSearchParams(location.search);
+    var regionAlias = {europe:'eu',eu:'eu',usa:'us',us:'us',america:'us',canada:'ca',australia:'ca',ca:'ca',
+      'latin-america':'latam',latam:'latam',israel:'il',il:'il',global:'global'};
+    var catAlias = {'major-event':'major','major-events':'major',major:'major',
+      'natural-disaster':'disaster',disaster:'disaster'};
+    function vals(key){
+      var raw = params.get(key);
+      if(!raw) return [];
+      return raw.split(',').map(function(v){ return v.trim().toLowerCase(); })
+        .filter(function(v){ return /^[a-z][a-z0-9-]*$/.test(v); });
+    }
+    vals('region').forEach(function(v){
+      var code = regionAlias[v]; if(!code) return;
+      if(!state.sel.region) state.sel.region = {};
+      state.sel.region[code] = true;
+    });
+    SEL_AXES.forEach(function(axisId){
+      if(axisId === 'region') return;
+      vals(axisId).forEach(function(v){
+        if(axisId === 'event' && catAlias[v]) v = catAlias[v];
+        if(!state.sel[axisId]) state.sel[axisId] = {};
+        state.sel[axisId][v] = true;
+      });
+    });
+    vals('category').forEach(function(v){
+      if(catAlias[v]) v = catAlias[v];
+      if(!state.sel.event) state.sel.event = {};
+      state.sel.event[v] = true;
+    });
+    var lensIds = LENSES.map(function(l){ return l.id; });
+    vals('lens').forEach(function(v){ if(lensIds.indexOf(v) !== -1) state.lenses[v] = true; });
+    var q = params.get('q') || params.get('search') || '';
+    if(q.trim()){
+      state.query = q.trim().toLowerCase();
+      document.getElementById('searchInput').value = q.trim();
+    }
+    if(params.get('mode') === 'any'){
+      state.mode = 'any';
+      var ma=document.getElementById('modeAll'), mn=document.getElementById('modeAny');
+      if(ma) ma.setAttribute('aria-pressed','false');
+      if(mn) mn.setAttribute('aria-pressed','true');
+    }
+    if(params.get('direct') === '1'){
+      state.directOnly = true;
+      var dt=document.getElementById('directToggle');
+      if(dt) dt.setAttribute('aria-pressed','true');
+    }
+    var ask = params.get('ask') || '';
+    if(ask.trim()){
+      document.getElementById('askInput').value = ask.trim();
+      var aq = ask.trim().toLowerCase();
+      CONCEPTS.forEach(function(c){
+        for(var i=0;i<c.words.length;i++){
+          if(aq.indexOf(c.words[i]) !== -1){ state.askConcepts.push(c.lens); break; }
+        }
+      });
+      if(!state.askConcepts.length){
+        var stop = ['מה','על','של','את','עם','כל','איך','איפה','יכול','להשפיע','לדעת','הייתי','רוצה','what','the','could','affect','about','with','that'];
+        state.askWords = aq.replace(/[?!.,:;״"']/g,' ').split(/\s+/).filter(function(w){
+          return w.length > 2 && stop.indexOf(w) === -1;
+        });
+      }
+    }
   }
 
   function toggleLens(id){
@@ -3588,6 +3693,7 @@ var DATA = {
     if(!isSheetMode()) closeSheet();
   });
 
+  parseUrlFilters();
   applyFilter();
 
   var clockEl = document.getElementById('clock');
@@ -3604,6 +3710,9 @@ var DATA = {
   if(location.hash && location.hash.indexOf('#item-') === 0){
     var target = document.getElementById(location.hash.slice(1));
     if(target){
+      target.style.display = '';
+      var tsec = target.closest ? target.closest('section.region') : null;
+      if(tsec) tsec.style.display = '';
       var clampedBody = target.querySelector('.body.clamped');
       if(clampedBody) clampedBody.classList.remove('clamped');
       setTimeout(function(){ target.scrollIntoView({block:'start'}); }, 60);
